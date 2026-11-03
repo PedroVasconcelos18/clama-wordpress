@@ -21,3 +21,9 @@ test('card e post usam a foto com fallback pra inicial', function () use ($tema)
         expect($src)->toContain('clama_inicial_do_autor($post_id)');
     }
 });
+
+test('get_avatar() usa a foto do tema (author box do plugin no fim do post)', function () use ($tema) {
+    $src = file_get_contents("$tema/inc/apresentacao.php");
+    expect($src)->toContain("add_filter('pre_get_avatar_data'");
+    expect($src)->toContain("\$args['url'] = \$foto;");
+});

@@ -35,13 +35,40 @@ function clama_inicial_do_autor(int $post_id): string
  */
 function clama_foto_do_autor(int $post_id): string
 {
-    $nome = get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id));
+    return clama_foto_do_usuario((int) get_post_field('post_author', $post_id));
+}
+
+function clama_foto_do_usuario(int $user_id): string
+{
+    $nome = $user_id ? get_the_author_meta('display_name', $user_id) : '';
     $arquivo = '/assets/img/autores/' . sanitize_title($nome) . '.jpg';
 
     return $nome !== '' && is_file(get_template_directory() . $arquivo)
         ? get_template_directory_uri() . $arquivo
         : '';
 }
+
+/**
+ * Mesma foto em todo `get_avatar()` (author box do Simple Author Box, comentários,
+ * admin), em vez do Gravatar genérico. Sem foto no tema, segue o fluxo normal.
+ */
+add_filter('pre_get_avatar_data', function (array $args, $id_or_email): array {
+    $user_id = match (true) {
+        is_numeric($id_or_email) => (int) $id_or_email,
+        $id_or_email instanceof WP_User => $id_or_email->ID,
+        $id_or_email instanceof WP_Post => (int) $id_or_email->post_author,
+        $id_or_email instanceof WP_Comment => (int) $id_or_email->user_id,
+        is_string($id_or_email) => (int) (get_user_by('email', $id_or_email)->ID ?? 0),
+        default => 0,
+    };
+
+    if ($foto = clama_foto_do_usuario($user_id)) {
+        $args['url'] = $foto;
+        $args['found_avatar'] = true;
+    }
+
+    return $args;
+}, 10, 2);
 
 /**
  * "há 2 dias", como no design — e não a data absoluta.
