@@ -80,8 +80,12 @@ $classes_article = $destaque
             <div class="flex items-center justify-between <?php echo $destaque ? 'gap-4' : 'gap-3'; ?>">
                 <div class="flex min-w-0 items-center <?php echo $destaque ? 'gap-3' : 'gap-2.5'; ?>">
                     <div aria-hidden="true"
-                         class="relative inline-flex shrink-0 items-center justify-center rounded-full border border-clama-gold/30 bg-clama-night-soft/70 font-serif text-clama-gold <?php echo $destaque ? 'h-10 w-10 text-base' : 'h-9 w-9 text-sm'; ?>">
-                        <?php echo esc_html(clama_inicial_do_autor($post_id)); ?>
+                         class="relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-clama-gold/30 bg-clama-night-soft/70 font-serif text-clama-gold <?php echo $destaque ? 'h-10 w-10 text-base' : 'h-9 w-9 text-sm'; ?>">
+                        <?php if ($foto = clama_foto_do_autor($post_id)) : ?>
+                            <img src="<?php echo esc_url($foto); ?>" alt="" width="40" height="40" loading="lazy" class="h-full w-full object-cover">
+                        <?php else : ?>
+                            <?php echo esc_html(clama_inicial_do_autor($post_id)); ?>
+                        <?php endif; ?>
                     </div>
                     <div class="min-w-0 leading-tight">
                         <div class="truncate text-clama-cream <?php echo $destaque ? 'text-sm' : 'text-[13px]'; ?>">

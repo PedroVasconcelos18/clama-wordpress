@@ -37,8 +37,12 @@ while (have_posts()) :
 
             <div class="mt-7 flex flex-wrap items-center gap-4">
                 <div class="flex items-center gap-3">
-                    <div aria-hidden="true" class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-clama-gold/30 bg-clama-night-soft/70 font-serif text-lg text-clama-gold">
-                        <?php echo esc_html(clama_inicial_do_autor($post_id)); ?>
+                    <div aria-hidden="true" class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-clama-gold/30 bg-clama-night-soft/70 font-serif text-lg text-clama-gold">
+                        <?php if ($foto = clama_foto_do_autor($post_id)) : ?>
+                            <img src="<?php echo esc_url($foto); ?>" alt="" width="44" height="44" class="h-full w-full object-cover">
+                        <?php else : ?>
+                            <?php echo esc_html(clama_inicial_do_autor($post_id)); ?>
+                        <?php endif; ?>
                     </div>
                     <div class="leading-tight">
                         <div class="text-sm text-clama-cream"><?php the_author(); ?></div>

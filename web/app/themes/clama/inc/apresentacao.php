@@ -30,6 +30,20 @@ function clama_inicial_do_autor(int $post_id): string
 }
 
 /**
+ * Foto do autor, se houver `assets/img/autores/<nome-de-exibicao>.jpg` no tema.
+ * Vazio → o template cai na inicial. Asset do tema, não upload: uploads não vão pro git.
+ */
+function clama_foto_do_autor(int $post_id): string
+{
+    $nome = get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id));
+    $arquivo = '/assets/img/autores/' . sanitize_title($nome) . '.jpg';
+
+    return $nome !== '' && is_file(get_template_directory() . $arquivo)
+        ? get_template_directory_uri() . $arquivo
+        : '';
+}
+
+/**
  * "há 2 dias", como no design — e não a data absoluta.
  *
  * Acima de um mês a distância relativa deixa de informar ("há 14 meses" não
