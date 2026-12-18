@@ -57,7 +57,7 @@ $copy = $compacto
 $nome_acessivel = rtrim(str_replace('→', '', $copy['cta'])) . ', quero pedir uma oração';
 ?>
 
-<a href="<?php echo esc_url(clama_url_do_app('/')); ?>"
+<a href="<?php echo esc_url(clama_url_do_app('/fazer-pedido')); ?>"
    rel="nofollow"
    aria-label="<?php echo esc_attr($nome_acessivel); ?>"
    data-slot="cta-clamar"
